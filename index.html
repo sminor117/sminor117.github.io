@@ -50,6 +50,27 @@ header{background:var(--ink);color:var(--ivory);border-bottom:1px solid #49383d}
 @media(max-width:800px){.trading-card{width:min(37%,200px,33vw)}}
 @media(max-width:600px){.stat-grid>div{flex-basis:43%}.stats-controls{gap:5px}.stats-controls button{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.stat-grid{scroll-behavior:auto}}
+
+.season-schedule{padding-top:clamp(24px,5vw,54px);margin-top:clamp(30px,6vw,64px);border-top:1px solid #5a4448}
+.schedule-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.schedule-heading .kicker{color:var(--gold);margin:0 0 8px}
+.schedule-controls{display:flex;gap:8px;flex-shrink:0}
+.schedule-controls button{width:44px;height:44px;border:1px solid #9f7d68;border-radius:50%;color:var(--ivory);background:transparent;font-size:1.1rem;cursor:pointer}
+.schedule-controls button:disabled{opacity:.4;cursor:default}
+.schedule-controls button:focus-visible,.schedule-track:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.schedule-track{display:flex;gap:12px;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-color:#9f7d68 transparent;scrollbar-width:thin;list-style:none;margin:0;padding:0 0 12px}
+.fixture{flex:0 0 clamp(215px,27%,315px);min-width:0;display:flex;flex-direction:column;justify-content:flex-end;min-height:178px;padding:16px 18px 19px;border-top:1px solid #a28470;background:linear-gradient(150deg,#35282b,var(--ink));scroll-snap-align:start}
+.fixture:last-child{scroll-snap-align:end}.fixture-bye{background:transparent;border-top-color:#5a4448}
+.fixture-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:auto;padding-bottom:18px}
+.fixture time{display:flex;align-items:baseline;gap:6px;color:var(--gold);letter-spacing:.065em;text-transform:uppercase;font-size:.74rem}
+.fixture time strong{font:normal 2rem/1 Georgia,serif;letter-spacing:0}
+.fixture-site{border:1px solid #9f7d68;padding:2px 8px;border-radius:20px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.fixture-home .fixture-site{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.fixture-team{margin:0 0 3px;color:var(--gold);font-size:.84rem}
+.fixture h3{font-size:clamp(23px,2.2vw,32px)}
+.schedule-tickets{margin-top:19px}.schedule-tickets .button{min-height:50px;padding-inline:24px;font-size:1rem;font-weight:750}
+@media(max-width:600px){.fixture{flex-basis:78%}}
+@media(prefers-reduced-motion:reduce){.schedule-track{scroll-behavior:auto}}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="#main">Sadé Rose</a><nav aria-label="Main navigation"><a href="#portfolio">Portfolio</a><a href="#sessions">Sessions</a><a href="#support">Support</a><a href="#contact">Contact</a></nav></div></header>
 <main id="main"><section class="hero" aria-labelledby="name"><div class="cover-image"><img class="portrait" src="https://cdn.beacons.ai/user_content/6HIwvsAjANPJ9PGkqNCn5bpRUZk1/profile_saderose.png?q=1796823542.1134126" alt="" fetchpriority="high"></div><div class="wrap cover"><div><p class="kicker">Chicago · Athlete · Mentor · Creator</p><h1 id="name">Sadé <em>Rose</em></h1><p>Where discipline meets divine alignment.</p><div class="actions"><a class="button primary" href="#portfolio">Explore the portfolio</a><a class="button" href="https://calendly.com/saderose/sessions">Book a 1-on-1</a></div></div></div></section>
@@ -78,10 +99,49 @@ header{background:var(--ink);color:var(--ivory);border-bottom:1px solid #49383d}
     </div>
     <div class="player-actions"><a class="button primary" href="https://www.etsy.com/listing/4509238876/sade-minor-chicago-player-trading-card">Order your player card ↗</a><div class="gallery-controls" hidden><button type="button" data-step="-1" aria-controls="card-gallery" aria-label="Previous card photo">←</button><button type="button" data-step="1" aria-controls="card-gallery" aria-label="Next card photo">→</button></div></div>
   </section>
-</div></section>
+</div>
+<section class="wrap season-schedule" id="schedule" aria-labelledby="schedule-title">
+  <div class="schedule-heading"><div><p class="kicker">Chicago Winds · 2027</p><h2 id="schedule-title">Game schedule</h2></div><div class="schedule-controls" hidden><button type="button" data-move="-1" aria-controls="schedule-track" aria-label="Previous schedule dates">←</button><button type="button" data-move="1" aria-controls="schedule-track" aria-label="Next schedule dates">→</button></div></div>
+  <ol class="schedule-track" id="schedule-track" tabindex="0" aria-label="Season dates. Scroll horizontally for more games.">
+    <li class="fixture fixture-home">
+      <div class="fixture-top"><time datetime="2027-03-27"><span>Mar</span> <strong>27</strong></time><span class="fixture-site">Home</span></div>
+      <p class="fixture-team">Chicago Winds vs.</p><h3>Kansas City Glory</h3>
+    </li>
+    <li class="fixture fixture-away">
+      <div class="fixture-top"><time datetime="2027-04-03"><span>Apr</span> <strong>03</strong></time><span class="fixture-site">Away</span></div>
+      <p class="fixture-team">Chicago Winds at</p><h3>Tennessee Trojans</h3>
+    </li>
+    <li class="fixture fixture-home">
+      <div class="fixture-top"><time datetime="2027-04-10"><span>Apr</span> <strong>10</strong></time><span class="fixture-site">Home</span></div>
+      <p class="fixture-team">Chicago Winds vs.</p><h3>Jersey Shore Wave</h3>
+    </li>
+    <li class="fixture fixture-bye">
+      <div class="fixture-top"><time datetime="2027-04-17"><span>Apr</span> <strong>17</strong></time><span class="fixture-site">Bye</span></div>
+      <h3>Bye week</h3>
+    </li>
+    <li class="fixture fixture-away">
+      <div class="fixture-top"><time datetime="2027-04-24"><span>Apr</span> <strong>24</strong></time><span class="fixture-site">Away</span></div>
+      <p class="fixture-team">Chicago Winds at</p><h3>Washington Prodigy</h3>
+    </li>
+    <li class="fixture fixture-home">
+      <div class="fixture-top"><time datetime="2027-05-01"><span>May</span> <strong>01</strong></time><span class="fixture-site">Home</span></div>
+      <p class="fixture-team">Chicago Winds vs.</p><h3>Mississippi Panthers</h3>
+    </li>
+    <li class="fixture fixture-bye">
+      <div class="fixture-top"><time datetime="2027-05-08"><span>May</span> <strong>08</strong></time><span class="fixture-site">Bye</span></div>
+      <h3>Bye week</h3>
+    </li>
+    <li class="fixture fixture-away">
+      <div class="fixture-top"><time datetime="2027-05-15"><span>May</span> <strong>15</strong></time><span class="fixture-site">Away</span></div>
+      <p class="fixture-team">Chicago Winds at</p><h3>Texas Elite Spartans</h3>
+    </li>
+  </ol>
+  <div class="schedule-tickets"><a class="button primary" href="https://docs.google.com/document/d/13Yq3kal8mz1kyJ2PXyGhJ2IMicsGgplQuk28PB2-8w0/edit?usp=drivesdk">Get your tickets</a></div>
+</section>
+</section>
 <section class="athlete-support" id="support" aria-labelledby="support-title"><div class="wrap support-panel"><div><h2 id="support-title">Support a local Chicago athlete</h2><p>Your contribution helps me cover travel, training, gear, and game-day expenses as I compete with the Chicago Winds. Thank you for being part of my season.</p></div><a class="button primary" href="https://donate.stripe.com/7sY6oIaKTcfE4fl84x4ZG04">Support Sadé via Stripe ↗</a></div></section>
 <section class="collection" id="portfolio" aria-labelledby="portfolio-title"><div class="wrap"><h2 id="portfolio-title">The portfolio</h2><div class="grid">
-<article class="card athlete"><img class="card-image" src="https://cdn.beacons.ai/user_content/6HIwvsAjANPJ9PGkqNCn5bpRUZk1/referenced_images/5ffc24b3-fe00-4c04-b49a-69d44864f11d__link-in-bio__links-block__home__a5ad4c65-08f0-49b8-9846-5b816a998fa1__92953aab-ed30-4737-a2d4-d59441d994a6__6f2fd842-3c73-448d-b4c9-047351bb9ce3.webp?t=1796911440017" alt="" loading="lazy" decoding="async"><div class="card-body"><p class="kicker">Football</p><h3>Chicago Winds</h3><p>Follow Sadé Minor, #31, and find game and ticket details in the ticket guide.</p><a class="button" href="https://docs.google.com/document/d/13Yq3kal8mz1kyJ2PXyGhJ2IMicsGgplQuk28PB2-8w0/edit?usp=drivesdk">Read the ticket guide ↗</a></div></article>
+<article class="card athlete"><img class="card-image" src="https://cdn.beacons.ai/user_content/6HIwvsAjANPJ9PGkqNCn5bpRUZk1/referenced_images/5ffc24b3-fe00-4c04-b49a-69d44864f11d__link-in-bio__links-block__home__a5ad4c65-08f0-49b8-9846-5b816a998fa1__92953aab-ed30-4737-a2d4-d59441d994a6__6f2fd842-3c73-448d-b4c9-047351bb9ce3.webp?t=1796911440017" alt="" loading="lazy" decoding="async"><div class="card-body"><p class="kicker">Football</p><h3>Chicago Winds</h3><p>Follow Sadé Minor, #31, on the field with the Chicago Winds.</p></div></article>
 <article class="card mentor" id="sessions"><img class="card-image" src="https://cdn.beacons.ai/user_content/6HIwvsAjANPJ9PGkqNCn5bpRUZk1/link_images/ca433b2e-9f57-46e3-af93-d56ddd669ce4.jpg" alt="" loading="lazy" decoding="async"><div class="card-body"><p class="kicker">Mindset &amp; healing · 45–60 minutes</p><h3>One-on-one sessions</h3><p>Make time for guided reflection, explore patterns you want to change, and identify a practical next step.</p><a class="button" href="https://calendly.com/saderose/sessions">Book on Calendly ↗</a></div></article>
 <article class="card creator"><img class="card-image" src="sade-sideline.jpg" alt="Sadé in profile wearing her Chicago Winds helmet on the sideline" width="2730" height="1820" loading="lazy" decoding="async"><div class="card-body"><p class="kicker">Content</p><h3>On and off the field</h3><p>Follow Sadé’s football journey, lifestyle content, and creative work on Instagram.</p><a class="button" href="https://www.instagram.com/_saderose">Explore Instagram ↗</a></div></article></div></div></section>
 <section class="wrap about" aria-labelledby="about-title"><h2 id="about-title">About Sadé</h2><p>I’m a Chicago athlete, mindset mentor, and creator. The discipline I bring to football shapes how I approach personal growth and the work I share beyond the field.</p></section></main>
@@ -124,6 +184,24 @@ statControls.addEventListener('click', event => {
   const button = event.target.closest('[data-direction]');
   if (!button) return;
   statTrack.scrollBy({left: Number(button.dataset.direction) * statTrack.firstElementChild.offsetWidth});
+});
+
+const scheduleTrack = document.querySelector('#schedule-track');
+const scheduleControls = document.querySelector('.schedule-controls');
+const [previousSchedule, nextSchedule] = scheduleControls.querySelectorAll('button');
+function updateScheduleControls() {
+  previousSchedule.disabled = scheduleTrack.scrollLeft < 2;
+  nextSchedule.disabled = scheduleTrack.scrollLeft + scheduleTrack.clientWidth >= scheduleTrack.scrollWidth - 2;
+}
+scheduleControls.hidden = false;
+updateScheduleControls();
+scheduleTrack.addEventListener('scroll', updateScheduleControls, {passive: true});
+new ResizeObserver(updateScheduleControls).observe(scheduleTrack);
+scheduleControls.addEventListener('click', event => {
+  const button = event.target.closest('[data-move]');
+  if (!button) return;
+  const [first, second] = scheduleTrack.children;
+  scheduleTrack.scrollBy({left: Number(button.dataset.move) * (second.offsetLeft - first.offsetLeft)});
 });
 </script>
 </body></html>
