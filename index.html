@@ -4,15 +4,94 @@
 
 header{background:var(--ink);color:var(--ivory);border-bottom:1px solid #49383d}.hero{position:relative;isolation:isolate}.cover-image{position:absolute;inset:0 0 auto;height:min(760px,118vw);min-height:420px;z-index:-1;overflow:hidden}.cover-image::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 32%,#211a1b24 46%,#211a1bdf 78%,var(--ink) 100%)}.portrait{display:block;width:min(100%,900px);height:100%;margin:auto;object-fit:cover;object-position:center 33%;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}.cover{min-height:clamp(565px,69vw,778px);display:flex;align-items:flex-end;justify-content:center;padding:0 0 40px;text-align:center}.cover h1{font-size:clamp(66px,11vw,132px);text-shadow:0 2px 22px #211a1b80}.cover .actions{justify-content:center}.collection{background:var(--ink);color:var(--ivory);padding:24px 0 72px}.card{padding:0;overflow:hidden;color:var(--ink);border:0;border-radius:5px;min-height:0}.card.mentor{color:var(--ivory)}.card-image{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;background:#49383d}.mentor .card-image{object-position:center 35%}.creator .card-image{object-position:center 36%}.card-body{padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;align-items:flex-start;flex:1}.card-body .button{margin-top:auto}.about{border-top:0}@media(max-width:660px){.portrait{mask-image:none}.cover{padding-bottom:29px}.collection{padding:19px 0 42px}.card-image{aspect-ratio:16/9}}
 .athlete-stats{background:var(--ink);color:var(--ivory);padding:18px 0 54px}.athlete-stats .kicker{color:var(--gold);margin-top:0}.athlete-stats h2{font-size:clamp(34px,6vw,58px)}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 12px}.stat-grid div{display:flex;flex-direction:column-reverse;padding:14px clamp(12px,2.5vw,28px);background:#2c2225;border-top:1px solid #9f7d68}.stat-grid dd{margin:0;color:var(--gold);font:clamp(42px,7vw,78px)/1.1 Georgia,serif}.stat-grid dt{font-size:.9rem}.stat-source{font-size:.8rem;color:var(--gold)}@media(max-width:600px){.stat-grid{grid-template-columns:repeat(2,1fr)}.athlete-stats{padding-bottom:34px}}
-.athlete-support{background:var(--ink);color:var(--ivory);padding:0 0 38px}.support-panel{display:flex;align-items:center;justify-content:space-between;gap:20px 36px;padding:clamp(22px,5vw,48px);border:1px solid #aa7d80;background:var(--wine)}.support-panel h2{font-size:clamp(32px,5vw,56px)}.support-panel p{max-width:53ch;margin:14px 0 0}.support-panel .button{flex-shrink:0}@media(max-width:660px){.support-panel{flex-direction:column;align-items:flex-start}}</style></head><body><a class="skip" href="#main">Skip to content</a>
+.athlete-support{background:var(--ink);color:var(--ivory);padding:0 0 38px}.support-panel{display:flex;align-items:center;justify-content:space-between;gap:20px 36px;padding:clamp(22px,5vw,48px);border:1px solid #aa7d80;background:var(--wine)}.support-panel h2{font-size:clamp(32px,5vw,56px)}.support-panel p{max-width:53ch;margin:14px 0 0}.support-panel .button{flex-shrink:0}@media(max-width:660px){.support-panel{flex-direction:column;align-items:flex-start}}
+.athlete-season{background:var(--ink);color:var(--ivory);padding:0 0 44px}
+.season-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:16px}
+.season-clock,.player-showcase{min-width:0;padding:clamp(18px,3vw,32px);border:1px solid #73595c;border-radius:5px;background:#2c2225}
+.season-clock .kicker,.player-showcase .kicker{color:var(--gold);margin:0 0 11px}
+.athlete-season h2{font-size:clamp(32px,4vw,51px)}
+.clock-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:27px 0 13px}
+.clock-grid div{display:flex;flex-direction:column-reverse;align-items:center;padding:12px 0;background:var(--ink);border-top:1px solid #9f7d68}
+.clock-grid dd{margin:0;color:var(--gold);font:clamp(23px,3.4vw,44px)/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.clock-grid dt,.clock-note,.clock-ended,.player-carousel figcaption{font-size:.8rem}
+.clock-note,.clock-ended,.player-carousel figcaption{color:var(--gold)}
+.player-carousel{display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:18px 0 13px;border-radius:4px;scrollbar-color:#b89783 #211a1b}
+.player-carousel figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;background:var(--ink)}
+.player-carousel img{display:block;width:100%;height:clamp(200px,30vw,360px);object-fit:contain}
+.player-carousel .card-detail img{width:auto;max-width:100%;margin:auto;aspect-ratio:2/3;object-fit:cover}
+.player-carousel .standard img{object-position:left}.player-carousel .foil img{object-position:right}
+.player-carousel figcaption{padding:8px 10px;text-align:center}
+.player-actions,.gallery-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.player-actions{justify-content:space-between}
+.gallery-controls button{height:44px;width:44px;border:1px solid #9f7d68;background:transparent;color:var(--ivory);font-size:1.15rem;cursor:pointer}
+.gallery-controls button:focus-visible,.player-carousel:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.athlete-season [hidden]{display:none}.creator .card-image{object-position:50% 24%}
+@media(max-width:800px){.season-grid{grid-template-columns:minmax(0,1fr)}.player-carousel img{height:clamp(225px,60vw,390px)}}
+@media(prefers-reduced-motion:reduce){.player-carousel{scroll-behavior:auto}}
+</style></head><body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="#main">Sadé Rose</a><nav aria-label="Main navigation"><a href="#portfolio">Portfolio</a><a href="#sessions">Sessions</a><a href="#support">Support</a><a href="#contact">Contact</a></nav></div></header>
 <main id="main"><section class="hero" aria-labelledby="name"><div class="cover-image"><img class="portrait" src="https://cdn.beacons.ai/user_content/6HIwvsAjANPJ9PGkqNCn5bpRUZk1/profile_saderose.png?q=1796823542.1134126" alt="" fetchpriority="high"></div><div class="wrap cover"><div><p class="kicker">Chicago · Athlete · Mentor · Creator</p><h1 id="name">Sadé <em>Rose</em></h1><p>Where discipline meets divine alignment.</p><div class="actions"><a class="button primary" href="#portfolio">Explore the portfolio</a><a class="button" href="https://calendly.com/saderose/sessions">Book a 1-on-1</a></div></div></div></section>
 <section class="athlete-stats" aria-labelledby="stats-title"><div class="wrap"><p class="kicker">Chicago Winds · #31</p><h2 id="stats-title">2026 season stats</h2><dl class="stat-grid"><div><dt>Total tackles</dt><dd>13</dd></div><div><dt>Solo tackles</dt><dd>5</dd></div><div><dt>Assisted tackles</dt><dd>8</dd></div><div><dt>Tackles for loss</dt><dd>1</dd></div></dl><p class="stat-source"><a href="https://www.hostedsports.com/football/team_stats.asp?league=WNFC&amp;season=2026&amp;selected_team=Winds">Chicago Winds team statistics · Weeks 1–8 ↗</a></p></div></section>
+<section class="athlete-season" aria-label="Chicago Winds season and player cards"><div class="wrap season-grid">
+  <section class="season-clock" aria-labelledby="season-title">
+    <p class="kicker">Chicago Winds · 2027</p>
+    <h2 id="season-title">Season opener</h2>
+    <p><time datetime="2027-03-27">March 27, 2027</time></p>
+    <dl class="clock-grid" role="timer" aria-label="Time until the 2027 season opens" hidden>
+      <div><dt>Days</dt><dd data-unit>00</dd></div>
+      <div><dt>Hours</dt><dd data-unit>00</dd></div>
+      <div><dt>Minutes</dt><dd data-unit>00</dd></div>
+      <div><dt>Seconds</dt><dd data-unit>00</dd></div>
+    </dl>
+    <p class="clock-note">Counting down to opening day in Chicago.</p>
+    <p class="clock-ended" hidden>Opening day has arrived.</p>
+  </section>
+  <section class="player-showcase" id="player-cards" aria-labelledby="player-cards-title">
+    <p class="kicker">Chicago Winds · Defensive back</p>
+    <h2 id="player-cards-title">The #31 player card</h2>
+    <div class="player-carousel" id="card-gallery" tabindex="0" aria-label="Player card photos">
+      <figure><img src="sade-player-cards.jpg" alt="Sadé Minor’s standard and holographic Chicago Winds trading cards side by side" width="1549" height="1161" loading="lazy"><figcaption>Standard &amp; holographic editions</figcaption></figure>
+      <figure class="card-detail standard"><img src="sade-player-cards.jpg" alt="Close-up of Sadé Minor’s standard #31 trading card" width="1549" height="1161" loading="lazy"><figcaption>Standard edition</figcaption></figure>
+      <figure class="card-detail foil"><img src="sade-player-cards.jpg" alt="Close-up of Sadé Minor’s holographic #31 trading card" width="1549" height="1161" loading="lazy"><figcaption>Holographic edition</figcaption></figure>
+    </div>
+    <div class="player-actions"><a class="button primary" href="https://www.etsy.com/listing/4509238876/sade-minor-chicago-player-trading-card">Order your player card ↗</a><div class="gallery-controls" hidden><button type="button" data-step="-1" aria-controls="card-gallery" aria-label="Previous card photo">←</button><button type="button" data-step="1" aria-controls="card-gallery" aria-label="Next card photo">→</button></div></div>
+  </section>
+</div></section>
 <section class="athlete-support" id="support" aria-labelledby="support-title"><div class="wrap support-panel"><div><h2 id="support-title">Support a local Chicago athlete</h2><p>Your contribution helps me cover travel, training, gear, and game-day expenses as I compete with the Chicago Winds. Thank you for being part of my season.</p></div><a class="button primary" href="https://donate.stripe.com/7sY6oIaKTcfE4fl84x4ZG04">Support Sadé via Stripe ↗</a></div></section>
 <section class="collection" id="portfolio" aria-labelledby="portfolio-title"><div class="wrap"><h2 id="portfolio-title">The portfolio</h2><div class="grid">
 <article class="card athlete"><img class="card-image" src="https://cdn.beacons.ai/user_content/6HIwvsAjANPJ9PGkqNCn5bpRUZk1/referenced_images/5ffc24b3-fe00-4c04-b49a-69d44864f11d__link-in-bio__links-block__home__a5ad4c65-08f0-49b8-9846-5b816a998fa1__92953aab-ed30-4737-a2d4-d59441d994a6__6f2fd842-3c73-448d-b4c9-047351bb9ce3.webp?t=1796911440017" alt="" loading="lazy" decoding="async"><div class="card-body"><p class="kicker">Football</p><h3>Chicago Winds</h3><p>Follow Sadé Minor, #31, and find game and ticket details in the ticket guide.</p><a class="button" href="https://docs.google.com/document/d/13Yq3kal8mz1kyJ2PXyGhJ2IMicsGgplQuk28PB2-8w0/edit?usp=drivesdk">Read the ticket guide ↗</a></div></article>
 <article class="card mentor" id="sessions"><img class="card-image" src="https://cdn.beacons.ai/user_content/6HIwvsAjANPJ9PGkqNCn5bpRUZk1/link_images/ca433b2e-9f57-46e3-af93-d56ddd669ce4.jpg" alt="" loading="lazy" decoding="async"><div class="card-body"><p class="kicker">Mindset &amp; healing · 45–60 minutes</p><h3>One-on-one sessions</h3><p>Make time for guided reflection, explore patterns you want to change, and identify a practical next step.</p><a class="button" href="https://calendly.com/saderose/sessions">Book on Calendly ↗</a></div></article>
-<article class="card collectible"><img class="card-image" src="https://cdn.beacons.ai/user_content/6HIwvsAjANPJ9PGkqNCn5bpRUZk1/referenced_images/17fcffc5-90c8-4754-9f0a-fc5f30cdc3f6__link-in-bio__links-block__home__a5ad4c65-08f0-49b8-9846-5b816a998fa1__35c45506-5437-49e8-9532-5ab87f861ea7__2dbb4481-27ed-44cc-89af-7af5d054dfab.webp?t=1796911632677" alt="" loading="lazy" decoding="async"><div class="card-body"><p class="kicker">Collectibles</p><h3>The #31 player card</h3><p>Shop Sadé Minor’s Chicago player trading card.</p><a class="button" href="https://www.etsy.com/listing/4509238876/sade-minor-chicago-player-trading-card">View the player card ↗</a></div></article>
-<article class="card creator"><img class="card-image" src="https://cdn.beacons.ai/user_content/content_thumbnails/instagram/_saderose/onboarding_31f99922-e38a-4179-b0e3-63faa6135d8f_thumbnail.jpg" alt="" loading="lazy" decoding="async"><div class="card-body"><p class="kicker">Content</p><h3>On and off the field</h3><p>Follow Sadé’s football journey, lifestyle content, and creative work on Instagram.</p><a class="button" href="https://www.instagram.com/_saderose">Explore Instagram ↗</a></div></article></div></div></section>
+<article class="card creator"><img class="card-image" src="sade-sideline.jpg" alt="Sadé in profile wearing her Chicago Winds helmet on the sideline" width="2730" height="1820" loading="lazy" decoding="async"><div class="card-body"><p class="kicker">Content</p><h3>On and off the field</h3><p>Follow Sadé’s football journey, lifestyle content, and creative work on Instagram.</p><a class="button" href="https://www.instagram.com/_saderose">Explore Instagram ↗</a></div></article></div></div></section>
 <section class="wrap about" aria-labelledby="about-title"><h2 id="about-title">About Sadé</h2><p>I’m a Chicago athlete, mindset mentor, and creator. The discipline I bring to football shapes how I approach personal growth and the work I share beyond the field.</p></section></main>
-<footer id="contact"><div class="wrap"><h2>Work with Sadé</h2><p>Reach out for partnerships, sponsorships, or creative collaborations.</p><a class="button" href="https://www.instagram.com/_saderose">Contact Sadé on Instagram ↗</a></div></footer></body></html>
+<footer id="contact"><div class="wrap"><h2>Work with Sadé</h2><p>Reach out for partnerships, sponsorships, or creative collaborations.</p><a class="button" href="https://www.instagram.com/_saderose">Contact Sadé on Instagram ↗</a></div></footer><script>
+const clock = document.querySelector('.clock-grid');
+const clockValues = [...clock.querySelectorAll('[data-unit]')];
+const openingDay = Date.parse('2027-03-27T00:00:00-05:00'); // Midnight in Chicago
+function updateClock() {
+  const remaining = Math.ceil((openingDay - Date.now()) / 1000);
+  if (remaining <= 0) {
+    clock.hidden = true;
+    document.querySelector('.clock-note').hidden = true;
+    document.querySelector('.clock-ended').hidden = false;
+    return false;
+  }
+  const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
+  clockValues.forEach((cell, index) => { cell.textContent = String(values[index]).padStart(2, '0'); });
+  return true;
+}
+if (updateClock()) {
+  clock.hidden = false;
+  const interval = setInterval(() => { if (!updateClock()) clearInterval(interval); }, 1000);
+}
+const gallery = document.querySelector('.player-carousel');
+const slides = [...gallery.querySelectorAll('figure')];
+const galleryControls = document.querySelector('.gallery-controls');
+galleryControls.hidden = false;
+galleryControls.addEventListener('click', event => {
+  const button = event.target.closest('[data-step]');
+  if (!button) return;
+  const current = Math.round(gallery.scrollLeft / gallery.clientWidth);
+  const next = (current + Number(button.dataset.step) + slides.length) % slides.length;
+  gallery.scrollTo({left: slides[next].offsetLeft});
+});
+</script>
+</body></html>
